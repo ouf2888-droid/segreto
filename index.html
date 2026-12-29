@@ -1,0 +1,1314 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SEGRETO CAFÉ | Premium Quality Coffee</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Cormorant Garamond (Display Serif) + Plus Jakarta Sans (Clean UI) + Playfair Display -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500;1,600&family=Playfair+Display:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind Theme Configuration -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            espresso: '#4A2F21',
+            roast: '#5C3D2E',
+            caramel: '#7B553E',
+            latte: '#F5EFE6',
+            cream: '#FAF6F0',
+            sand: '#D8C8B8',
+          },
+          fontFamily: {
+            display: ['Cormorant Garamond', 'Playfair Display', 'serif'],
+            serif: ['Playfair Display', 'serif'],
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          boxShadow: {
+            soft: '0 10px 30px -10px rgba(74, 47, 33, 0.08)',
+            card: '0 4px 20px -2px rgba(74, 47, 33, 0.05)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #F5EFE6;
+      color: #5C3D2E;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Hide scrollbar for horizontal category pills while keeping scrollability */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Subtle fade-in animation for cards */
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-fade-up {
+      animation: fadeUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    /* Dashed luxury placeholder surface */
+    .slot-placeholder {
+      background-image: radial-gradient(rgba(166, 123, 91, 0.14) 1px, transparent 1px);
+      background-size: 16px 16px;
+    }
+
+    /* Calm Background Watermark Marquee */
+    @keyframes marqueeLeft {
+      0% {
+        transform: translateX(0);
+      }
+      100% {
+        transform: translateX(-50%);
+      }
+    }
+
+    @keyframes marqueeRight {
+      0% {
+        transform: translateX(-50%);
+      }
+      100% {
+        transform: translateX(0);
+      }
+    }
+
+    .watermark-row {
+      display: flex;
+      width: max-content;
+      white-space: nowrap;
+      will-change: transform;
+    }
+
+    .watermark-row.slow-left {
+      animation: marqueeLeft 55s linear infinite;
+    }
+
+    .watermark-row.slow-right {
+      animation: marqueeRight 65s linear infinite;
+    }
+
+    .watermark-text {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.5rem, 6vw, 5.2rem);
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      color: rgba(123, 85, 62, 0.08);
+      padding-right: 3.5rem;
+      line-height: 1.1;
+    }
+
+    /* Gentle floating motion for coffee beans behind the hero logo */
+    @keyframes beanFloatA {
+      0%, 100% {
+        transform: translate3d(0px, 0px, 0) rotate(0deg) scale(1);
+      }
+      50% {
+        transform: translate3d(10px, -24px, 0) rotate(22deg) scale(1.06);
+      }
+    }
+
+    @keyframes beanFloatB {
+      0%, 100% {
+        transform: translate3d(0px, 0px, 0) rotate(0deg) scale(1);
+      }
+      50% {
+        transform: translate3d(-12px, 26px, 0) rotate(-25deg) scale(0.96);
+      }
+    }
+
+    .bean-float-a {
+      animation: beanFloatA 4.6s ease-in-out infinite;
+      transform-box: fill-box;
+      transform-origin: center;
+      will-change: transform;
+    }
+
+    .bean-float-b {
+      animation: beanFloatB 5.4s ease-in-out infinite;
+      transform-box: fill-box;
+      transform-origin: center;
+      will-change: transform;
+    }
+
+    /* Splash screen entrance & exit */
+    @keyframes splashLogoIn {
+      0% {
+        opacity: 0;
+        transform: translateY(14px) scale(0.95);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    #splashScreen {
+      transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.55s ease;
+    }
+
+    #splashScreen.splash-hide {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .splash-brand-animate {
+      animation: splashLogoIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+  </style>
+</head>
+
+<body class="min-h-screen flex flex-col bg-[#FAF6F0] text-[#5C3D2E] selection:bg-caramel/20 relative">
+  <!-- =========================
+       SPLASH SCREEN (2 SECONDS)
+  ========================== -->
+  <div
+    id="splashScreen"
+    class="fixed inset-0 z-[70] bg-[#F5EFE6] flex flex-col items-center justify-center px-6 text-center cursor-pointer select-none"
+    role="dialog"
+    aria-label="Segreto Café Welcome Screen"
+    title="Tap to enter"
+  >
+    <div class="splash-brand-animate flex flex-col items-center">
+      <div class="w-52 sm:w-60 mb-2">
+        <svg viewBox="0 0 260 220" class="w-full h-auto" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <path id="splashArchTextPath" d="M 46 112 A 84 84 0 0 1 214 112" />
+          </defs>
+
+          <text fill="#5C3D2E" font-family="'Playfair Display', serif" font-size="22" font-weight="700" letter-spacing="2.8">
+            <textPath href="#splashArchTextPath" startOffset="50%" text-anchor="middle">
+              SEGRETO CAFÉ
+            </textPath>
+          </text>
+
+          <line x1="48" y1="102" x2="48" y2="176" stroke="#5C3D2E" stroke-width="3.2" stroke-linecap="round" />
+          <line x1="212" y1="102" x2="212" y2="176" stroke="#5C3D2E" stroke-width="3.2" stroke-linecap="round" />
+
+          <path
+            d="M 80 176 L 80 108 A 50 50 0 0 1 180 108 L 180 176 Z"
+            stroke="#5C3D2E"
+            stroke-width="3.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+
+          <line x1="130" y1="59" x2="130" y2="82" stroke="#5C3D2E" stroke-width="3" stroke-linecap="round" />
+          <path
+            d="M 114 97 C 114 82, 146 82, 146 97 Z"
+            stroke="#5C3D2E"
+            stroke-width="3.2"
+            stroke-linejoin="round"
+          />
+
+          <path
+            d="M 80 123 L 100 123 L 100 137 L 122 137 L 122 151 L 146 151 L 146 164 L 180 164"
+            stroke="#5C3D2E"
+            stroke-width="3.2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+          <line x1="80" y1="137" x2="100" y2="137" stroke="#5C3D2E" stroke-width="2.5" />
+          <line x1="80" y1="151" x2="122" y2="151" stroke="#5C3D2E" stroke-width="2.5" />
+          <line x1="80" y1="164" x2="146" y2="164" stroke="#5C3D2E" stroke-width="2.5" />
+
+          <path
+            d="M 157 164 L 157 148 C 157 142, 162 140, 162 134 L 162 128 L 169 128 L 169 134 C 169 140, 174 142, 174 148 L 174 164"
+            stroke="#5C3D2E"
+            stroke-width="3"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+
+          <text
+            x="130"
+            y="202"
+            text-anchor="middle"
+            fill="#7B553E"
+            font-family="'Plus Jakarta Sans', sans-serif"
+            font-size="11.2"
+            font-weight="600"
+            letter-spacing="2.1"
+          >
+            PREMIUM QUALITY COFFEE
+          </text>
+        </svg>
+      </div>
+
+      <h1 class="font-display text-3xl sm:text-4xl font-bold tracking-[0.14em] text-espresso">
+        SEGRETO CAFÉ
+      </h1>
+    </div>
+  </div>
+
+  <!-- =========================
+       TOP NAVIGATION BAR
+  ========================== -->
+  <header class="sticky top-0 z-40 bg-[#F5EFE6]/85 backdrop-blur-md border-b border-sand/70">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <!-- Brand Wordmark -->
+      <div class="flex items-center gap-2.5">
+        <span class="w-8 h-8 rounded-xl bg-espresso text-cream flex items-center justify-center font-serif font-bold text-sm shadow-sm">
+          S
+        </span>
+        <div class="leading-tight">
+          <div class="font-serif font-bold tracking-wider text-espresso text-sm sm:text-base" dir="ltr">
+            SEGRETO CAFÉ
+          </div>
+          <div class="text-[9px] tracking-[0.18em] text-caramel font-semibold uppercase" dir="ltr">
+            PREMIUM QUALITY COFFEE
+          </div>
+        </div>
+      </div>
+
+      <!-- Action Controls -->
+      <div class="flex items-center gap-2">
+        <button
+          id="editModeBtn"
+          type="button"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white border border-sand text-xs font-semibold text-espresso hover:bg-latte transition-colors cursor-pointer"
+        >
+          <span id="editDot" class="w-2 h-2 rounded-full bg-caramel"></span>
+          <span id="editModeLabel" class="hidden sm:inline">Edit Mode</span>
+        </button>
+
+        <button
+          id="resetTemplateBtn"
+          type="button"
+          class="px-3 py-1.5 rounded-full bg-white border border-sand text-xs font-semibold text-roast hover:bg-latte transition-colors cursor-pointer"
+          title="Reset template to empty slots"
+        >
+          Clear All
+        </button>
+
+        <button
+          id="openQrBtn"
+          type="button"
+          class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-espresso text-white text-xs font-semibold hover:bg-roast transition-colors shadow-sm cursor-pointer"
+        >
+          <span>QR</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================
+       HERO & RECREATED SVG LOGO
+  ========================== -->
+  <section class="relative z-10 overflow-hidden bg-gradient-to-b from-[#F5EFE6]/70 via-[#FAF6F0]/40 to-transparent pt-8 pb-6 sm:pt-12 sm:pb-10 px-4 border-b border-sand/60">
+    <!-- Subtle animated coffee beans backdrop behind the logo (no drinks) -->
+    <div class="pointer-events-none select-none absolute inset-0 z-0" aria-hidden="true">
+      <svg viewBox="0 0 1200 420" class="w-full h-full object-cover" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Left side coffee beans -->
+        <g class="bean-float-a" style="animation-delay: 0s;">
+          <g transform="translate(95 95) rotate(-22)" stroke="#7B553E" stroke-opacity="0.28" stroke-width="2.5">
+            <ellipse cx="0" cy="0" rx="22" ry="14" />
+            <path d="M-18 0 C-6 -4, 6 4, 18 0" stroke-linecap="round" />
+          </g>
+        </g>
+        <g class="bean-float-b" style="animation-delay: -1.2s;">
+          <g transform="translate(175 185) rotate(28)" stroke="#7B553E" stroke-opacity="0.24" stroke-width="2.3">
+            <ellipse cx="0" cy="0" rx="18" ry="11.5" />
+            <path d="M-14 0 C-5 -3, 5 3, 14 0" stroke-linecap="round" />
+          </g>
+        </g>
+        <g class="bean-float-a" style="animation-delay: -3.4s;">
+          <g transform="translate(265 88) rotate(14)" stroke="#7B553E" stroke-opacity="0.13" stroke-width="2">
+            <ellipse cx="0" cy="0" rx="15" ry="9.5" />
+            <path d="M-12 0 C-4 -3, 4 3, 12 0" stroke-linecap="round" />
+          </g>
+        </g>
+        <g class="bean-float-b" style="animation-delay: -4.2s;">
+          <g transform="translate(125 305) rotate(-35)" stroke="#7B553E" stroke-opacity="0.14" stroke-width="2">
+            <ellipse cx="0" cy="0" rx="16" ry="10" />
+            <path d="M-12 0 C-4 -3, 4 3, 12 0" stroke-linecap="round" />
+          </g>
+        </g>
+        <g class="bean-float-a" style="animation-delay: -2.5s;">
+          <g transform="translate(245 268) rotate(42)" stroke="#7B553E" stroke-opacity="0.12" stroke-width="1.9">
+            <ellipse cx="0" cy="0" rx="14" ry="9" />
+            <path d="M-11 0 C-4 -3, 4 3, 11 0" stroke-linecap="round" />
+          </g>
+        </g>
+        <g class="bean-float-b" style="animation-delay: -6.1s;">
+          <g transform="translate(335 162) rotate(-18)" stroke="#7B553E" stroke-opacity="0.11" stroke-width="1.8">
+            <ellipse cx="0" cy="0" rx="12" ry="7.8" />
+            <path d="M-9 0 C-3 -2.5, 3 2.5, 9 0" stroke-linecap="round" />
+          </g>
+        </g>
+        <g class="bean-float-a" style="animation-delay: -5.3s;">
+          <g transform="translate(65 215) rotate(12)" stroke="#7B553E" stroke-opacity="0.12" stroke-width="1.9">
+            <ellipse cx="0" cy="0" rx="13" ry="8.5" />
+            <path d="M-10 0 C-3 -2.5, 3 2.5, 10 0" stroke-linecap="round" />
+          </g>
+        </g>
+
+        <!-- Right side coffee beans -->
+        <g class="bean-float-b" style="animation-delay: -0.9s;">
+          <g transform="translate(1105 98) rotate(24)" stroke="#7B553E" stroke-opacity="0.18" stroke-width="2.4">
+            <ellipse cx="0" cy="0" rx="22" ry="14" />
+            <path d="M-18 0 C-6 -4, 6 4, 18 0" stroke-linecap="round" />
+          </g>
+        </g>
+        <g class="bean-float-a" style="animation-delay: -2.9s;">
+          <g transform="translate(1025 190) rotate(-26)" stroke="#7B553E" stroke-opacity="0.15" stroke-width="2.2">
+            <ellipse cx="0" cy="0" rx="18" ry="11.5" />
+            <path d="M-14 0 C-5 -3, 5 3, 14 0" stroke-linecap="round" />
+          </g>
+        </g>
+        <g class="bean-float-b" style="animation-delay: -4.8s;">
+          <g transform="translate(935 92) rotate(-15)" stroke="#7B553E" stroke-opacity="0.13" stroke-width="2">
+            <ellipse cx="0" cy="0" rx="15" ry="9.5" />
+            <path d="M-12 0 C-4 -3, 4 3, 12 0" stroke-linecap="round" />
+          </g>
+        </g>
+        <g class="bean-float-a" style="animation-delay: -1.4s;">
+          <g transform="translate(1075 308) rotate(32)" stroke="#7B553E" stroke-opacity="0.14" stroke-width="2">
+            <ellipse cx="0" cy="0" rx="16" ry="10" />
+            <path d="M-12 0 C-4 -3, 4 3, 12 0" stroke-linecap="round" />
+          </g>
+        </g>
+        <g class="bean-float-b" style="animation-delay: -3.9s;">
+          <g transform="translate(955 272) rotate(-38)" stroke="#7B553E" stroke-opacity="0.12" stroke-width="1.9">
+            <ellipse cx="0" cy="0" rx="14" ry="9" />
+            <path d="M-11 0 C-4 -3, 4 3, 11 0" stroke-linecap="round" />
+          </g>
+        </g>
+        <g class="bean-float-a" style="animation-delay: -7.2s;">
+          <g transform="translate(865 166) rotate(19)" stroke="#7B553E" stroke-opacity="0.11" stroke-width="1.8">
+            <ellipse cx="0" cy="0" rx="12" ry="7.8" />
+            <path d="M-9 0 C-3 -2.5, 3 2.5, 9 0" stroke-linecap="round" />
+          </g>
+        </g>
+        <g class="bean-float-b" style="animation-delay: -5.7s;">
+          <g transform="translate(1135 218) rotate(-14)" stroke="#7B553E" stroke-opacity="0.12" stroke-width="1.9">
+            <ellipse cx="0" cy="0" rx="13" ry="8.5" />
+            <path d="M-10 0 C-3 -2.5, 3 2.5, 10 0" stroke-linecap="round" />
+          </g>
+        </g>
+      </svg>
+    </div>
+
+    <div class="relative z-10 max-w-3xl mx-auto text-center">
+      <!-- Recreated Logo SVG -->
+      <div class="mx-auto w-56 sm:w-64 mb-4">
+        <svg viewBox="0 0 260 220" class="w-full h-auto" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <path id="archTextPath" d="M 46 112 A 84 84 0 0 1 214 112" />
+          </defs>
+
+          <!-- Arched Brand Name -->
+          <text fill="#5C3D2E" font-family="'Playfair Display', serif" font-size="22" font-weight="700" letter-spacing="2.8">
+            <textPath href="#archTextPath" startOffset="50%" text-anchor="middle">
+              SEGRETO CAFÉ
+            </textPath>
+          </text>
+
+          <!-- Left & Right Vertical Framing Lines -->
+          <line x1="48" y1="102" x2="48" y2="176" stroke="#5C3D2E" stroke-width="3.2" stroke-linecap="round" />
+          <line x1="212" y1="102" x2="212" y2="176" stroke="#5C3D2E" stroke-width="3.2" stroke-linecap="round" />
+
+          <!-- Outer Arch Doorway -->
+          <path
+            d="M 80 176 L 80 108 A 50 50 0 0 1 180 108 L 180 176 Z"
+            stroke="#5C3D2E"
+            stroke-width="3.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+
+          <!-- Hanging Pendant Light -->
+          <line x1="130" y1="59" x2="130" y2="82" stroke="#5C3D2E" stroke-width="3" stroke-linecap="round" />
+          <path
+            d="M 114 97 C 114 82, 146 82, 146 97 Z"
+            stroke="#5C3D2E"
+            stroke-width="3.2"
+            stroke-linejoin="round"
+          />
+
+          <!-- Minimalist Stairs Leading Down (Left Side) -->
+          <path
+            d="M 80 123 L 100 123 L 100 137 L 122 137 L 122 151 L 146 151 L 146 164 L 180 164"
+            stroke="#5C3D2E"
+            stroke-width="3.2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+          <line x1="80" y1="137" x2="100" y2="137" stroke="#5C3D2E" stroke-width="2.5" />
+          <line x1="80" y1="151" x2="122" y2="151" stroke="#5C3D2E" stroke-width="2.5" />
+          <line x1="80" y1="164" x2="146" y2="164" stroke="#5C3D2E" stroke-width="2.5" />
+
+          <!-- Minimalist Vase / Bottle Silhouette (Right Side) -->
+          <path
+            d="M 157 164 L 157 148 C 157 142, 162 140, 162 134 L 162 128 L 169 128 L 169 134 C 169 140, 174 142, 174 148 L 174 164"
+            stroke="#5C3D2E"
+            stroke-width="3"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+
+          <!-- Bottom Tagline -->
+          <text
+            x="130"
+            y="202"
+            text-anchor="middle"
+            fill="#7B553E"
+            font-family="'Plus Jakarta Sans', sans-serif"
+            font-size="11.2"
+            font-weight="600"
+            letter-spacing="2.1"
+          >
+            PREMIUM QUALITY COFFEE
+          </text>
+        </svg>
+      </div>
+
+      <!-- Subtitle Helper -->
+      <p
+        dir="ltr"
+        class="text-base sm:text-xl text-espresso/90 max-w-xl mx-auto leading-relaxed font-display italic tracking-wide"
+      >
+        Welcome to Segreto Café,<br />
+        the finest atmosphere and a mood crafted just for you.
+      </p>
+    </div>
+  </section>
+
+  <!-- =========================
+       CATEGORY NAVIGATION PILLS
+  ========================== -->
+  <nav class="sticky top-16 z-30 bg-transparent backdrop-blur-sm border-b border-sand/60 relative overflow-hidden">
+    <!-- Animated watermark strip behind the transparent category bar -->
+    <div class="absolute inset-0 z-0 flex items-center pointer-events-none select-none overflow-hidden" dir="ltr" aria-hidden="true">
+      <div class="watermark-row slow-left">
+        <span class="watermark-text" style="font-size: clamp(1.3rem, 2.8vw, 2rem); color: rgba(123, 85, 62, 0.11); padding-right: 3rem;">SEGRETO CAFÉ</span>
+        <span class="watermark-text" style="font-size: clamp(1.3rem, 2.8vw, 2rem); color: rgba(123, 85, 62, 0.11); padding-right: 3rem;">SEGRETO CAFÉ</span>
+        <span class="watermark-text" style="font-size: clamp(1.3rem, 2.8vw, 2rem); color: rgba(123, 85, 62, 0.11); padding-right: 3rem;">SEGRETO CAFÉ</span>
+        <span class="watermark-text" style="font-size: clamp(1.3rem, 2.8vw, 2rem); color: rgba(123, 85, 62, 0.11); padding-right: 3rem;">SEGRETO CAFÉ</span>
+        <span class="watermark-text" style="font-size: clamp(1.3rem, 2.8vw, 2rem); color: rgba(123, 85, 62, 0.11); padding-right: 3rem;">SEGRETO CAFÉ</span>
+        <span class="watermark-text" style="font-size: clamp(1.3rem, 2.8vw, 2rem); color: rgba(123, 85, 62, 0.11); padding-right: 3rem;">SEGRETO CAFÉ</span>
+      </div>
+    </div>
+
+    <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 py-3 flex items-center gap-2 overflow-x-auto no-scrollbar" id="categoryTabs">
+      <!-- Tabs rendered dynamically via JS -->
+    </div>
+    <!-- Sub-categories (Coffee / Cold Drinks) -->
+    <div id="coffeeSubTabs" class="relative z-10 hidden max-w-6xl mx-auto px-4 sm:px-6 pb-3 flex items-center gap-2 overflow-x-auto no-scrollbar" dir="ltr">
+      <!-- Sub-tabs rendered dynamically via JS -->
+    </div>
+  </nav>
+
+  <!-- =========================
+       MAIN MENU GRID (EMPTY TEMPLATE SLOTS)
+  ========================== -->
+  <main class="relative z-10 flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-10 overflow-hidden">
+    <!-- Animated watermark strip behind the drinks section -->
+    <div class="pointer-events-none select-none overflow-hidden mb-6 opacity-90" dir="ltr" aria-hidden="true">
+      <div class="watermark-row slow-right">
+        <span class="watermark-text" style="font-size: clamp(1.6rem, 3.8vw, 2.8rem); color: rgba(123, 85, 62, 0.08); padding-right: 3.5rem;">SEGRETO CAFÉ</span>
+        <span class="watermark-text" style="font-size: clamp(1.6rem, 3.8vw, 2.8rem); color: rgba(123, 85, 62, 0.08); padding-right: 3.5rem;">SEGRETO CAFÉ</span>
+        <span class="watermark-text" style="font-size: clamp(1.6rem, 3.8vw, 2.8rem); color: rgba(123, 85, 62, 0.08); padding-right: 3.5rem;">SEGRETO CAFÉ</span>
+        <span class="watermark-text" style="font-size: clamp(1.6rem, 3.8vw, 2.8rem); color: rgba(123, 85, 62, 0.08); padding-right: 3.5rem;">SEGRETO CAFÉ</span>
+        <span class="watermark-text" style="font-size: clamp(1.6rem, 3.8vw, 2.8rem); color: rgba(123, 85, 62, 0.08); padding-right: 3.5rem;">SEGRETO CAFÉ</span>
+        <span class="watermark-text" style="font-size: clamp(1.6rem, 3.8vw, 2.8rem); color: rgba(123, 85, 62, 0.08); padding-right: 3.5rem;">SEGRETO CAFÉ</span>
+      </div>
+    </div>
+
+    <!-- Section Title Bar -->
+    <div class="relative z-10 flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-6">
+      <div>
+        <h2 id="sectionTitle" class="text-2xl sm:text-4xl font-bold text-espresso font-display tracking-wide">
+          All Categories
+        </h2>
+        <p class="text-xs sm:text-sm text-roast/75 mt-1">
+          Tap any card to edit the item name, description, or price
+        </p>
+      </div>
+      <div class="flex items-center gap-2 text-xs">
+        <span
+          id="slotsCountBadge"
+          class="px-3 py-1.5 rounded-full bg-white border border-sand text-roast font-semibold"
+        >
+          0 slots ready
+        </span>
+        <button
+          id="addSlotBtn"
+          type="button"
+          class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-cream hover:bg-white border border-sand text-espresso font-semibold transition-colors cursor-pointer"
+        >
+          <svg class="w-3.5 h-3.5 text-caramel" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+            <line x1="12" y1="5" x2="12" y2="19" />
+            <line x1="5" y1="12" x2="19" y2="12" />
+          </svg>
+          <span>Add Slot</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Responsive Grid -->
+    <div id="menuGrid" class="relative z-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+      <!-- Placeholder cards injected here by JS -->
+    </div>
+  </main>
+
+  <!-- =========================
+       MINIMALIST FOOTER
+  ========================== -->
+  <footer class="relative z-10 bg-[#F5EFE6]/90 backdrop-blur-sm border-t border-sand/80 mt-12">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-10">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+        <!-- Brand Info -->
+        <div class="text-center md:text-left">
+          <div class="font-display text-2xl font-bold tracking-wider text-espresso" dir="ltr">
+            SEGRETO CAFÉ
+          </div>
+          <p class="text-[11px] tracking-[0.2em] text-caramel font-semibold uppercase mt-0.5" dir="ltr">
+            PREMIUM QUALITY COFFEE
+          </p>
+          <p class="text-xs text-roast/65 mt-2">
+            Address • Opening Hours (Coming Soon)
+          </p>
+        </div>
+
+        <!-- Placeholder Social Links -->
+        <div class="flex items-center gap-3">
+          <a
+            href="#social-instagram"
+            onclick="return false;"
+            class="w-10 h-10 rounded-full bg-cream border border-sand flex items-center justify-center text-roast/70 hover:text-white hover:bg-espresso hover:border-espresso transition-all"
+            title="Instagram Link"
+          >
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="2" width="20" height="20" rx="5" />
+              <circle cx="12" cy="12" r="4" />
+              <circle cx="17.5" cy="6.5" r="0.5" fill="currentColor" />
+            </svg>
+          </a>
+          <a
+            href="#social-facebook"
+            onclick="return false;"
+            class="w-10 h-10 rounded-full bg-cream border border-sand flex items-center justify-center text-roast/70 hover:text-white hover:bg-espresso hover:border-espresso transition-all"
+            title="Facebook Link"
+          >
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+            </svg>
+          </a>
+          <a
+            href="#social-tiktok"
+            onclick="return false;"
+            class="w-10 h-10 rounded-full bg-cream border border-sand flex items-center justify-center text-roast/70 hover:text-white hover:bg-espresso hover:border-espresso transition-all"
+            title="TikTok Link"
+          >
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5" />
+            </svg>
+          </a>
+          <a
+            href="#social-location"
+            onclick="return false;"
+            class="w-10 h-10 rounded-full bg-cream border border-sand flex items-center justify-center text-roast/70 hover:text-white hover:bg-espresso hover:border-espresso transition-all"
+            title="Location Map"
+          >
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+              <circle cx="12" cy="10" r="3" />
+            </svg>
+          </a>
+        </div>
+
+        <!-- Footer QR Trigger -->
+        <button
+          id="footerQrBtn"
+          type="button"
+          class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-latte border border-sand text-xs font-semibold text-espresso hover:bg-espresso hover:text-white transition-all cursor-pointer"
+        >
+          <span>Preview Menu QR</span>
+        </button>
+      </div>
+
+      <div class="mt-8 pt-6 border-t border-sand/60 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-roast/50">
+        <span>© 2026 SEGRETO CAFÉ — All rights reserved</span>
+        <span>Crafted as a customizable digital QR menu</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================
+       EDIT SLOT MODAL
+  ========================== -->
+  <div
+    id="editModal"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-espresso/45 backdrop-blur-sm p-4"
+    role="dialog"
+    aria-modal="true"
+  >
+    <div class="w-full max-w-md bg-white rounded-3xl shadow-2xl border border-sand overflow-hidden animate-fade-up">
+      <div class="px-6 py-4 bg-cream border-b border-sand/80 flex items-center justify-between">
+        <div>
+          <h3 class="font-display font-bold text-espresso text-xl">Edit Item Card</h3>
+          <p class="text-[11px] text-roast/65">Saved automatically in your browser for preview</p>
+        </div>
+        <button
+          id="closeEditModalBtn"
+          type="button"
+          class="w-8 h-8 rounded-full hover:bg-latte flex items-center justify-center text-roast/70 hover:text-espresso cursor-pointer"
+        >
+          ✕
+        </button>
+      </div>
+
+      <form id="editForm" class="p-6 space-y-4">
+        <input type="hidden" id="editSlotId" />
+
+        <div>
+          <label for="editName" class="block text-xs font-semibold text-roast mb-1.5">Item Name</label>
+          <input
+            id="editName"
+            type="text"
+            placeholder="e.g. Spanish Latte"
+            class="w-full px-4 py-2.5 rounded-xl bg-cream border border-sand text-sm text-espresso focus:outline-none focus:ring-2 focus:ring-caramel/40 focus:border-caramel"
+          />
+        </div>
+
+        <div>
+          <label for="editDescription" class="block text-xs font-semibold text-roast mb-1.5">Short Description</label>
+          <textarea
+            id="editDescription"
+            rows="2"
+            placeholder="Short tasting notes..."
+            class="w-full px-4 py-2.5 rounded-xl bg-cream border border-sand text-sm text-espresso focus:outline-none focus:ring-2 focus:ring-caramel/40 focus:border-caramel resize-none"
+          ></textarea>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="editPrice" class="block text-xs font-semibold text-roast mb-1.5">Price (EGP)</label>
+            <input
+              id="editPrice"
+              type="text"
+              placeholder="00"
+              class="w-full px-4 py-2.5 rounded-xl bg-cream border border-sand text-sm text-espresso focus:outline-none focus:ring-2 focus:ring-caramel/40 focus:border-caramel"
+            />
+          </div>
+          <div>
+            <label for="editCategory" class="block text-xs font-semibold text-roast mb-1.5">Category</label>
+            <select
+              id="editCategory"
+              class="w-full px-3 py-2.5 rounded-xl bg-cream border border-sand text-sm text-espresso focus:outline-none focus:ring-2 focus:ring-caramel/40 focus:border-caramel"
+            >
+              <!-- Populated by JS -->
+            </select>
+          </div>
+        </div>
+
+        <div class="pt-2 flex items-center justify-between gap-3">
+          <button
+            id="clearSlotBtn"
+            type="button"
+            class="px-4 py-2.5 rounded-xl text-xs font-semibold text-red-700 bg-red-50 hover:bg-red-100 transition-colors cursor-pointer"
+          >
+            Clear Card
+          </button>
+
+          <div class="flex items-center gap-2">
+            <button
+              id="cancelEditBtn"
+              type="button"
+              class="px-4 py-2.5 rounded-xl text-xs font-semibold text-roast hover:bg-latte transition-colors cursor-pointer"
+            >
+              Cancel
+            </button>
+            <button
+              type="submit"
+              class="px-5 py-2.5 rounded-xl text-xs font-semibold bg-espresso text-white hover:bg-roast shadow-sm transition-all cursor-pointer"
+            >
+              Save Changes
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =========================
+       QR CODE PREVIEW MODAL
+  ========================== -->
+  <div
+    id="qrModal"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-espresso/45 backdrop-blur-sm p-4"
+    role="dialog"
+    aria-modal="true"
+  >
+    <div class="w-full max-w-sm bg-white rounded-3xl shadow-2xl border border-sand p-6 text-center animate-fade-up">
+      <div class="flex items-center justify-between mb-4">
+        <span class="text-xs font-semibold text-caramel uppercase tracking-widest" dir="ltr">QR MENU</span>
+        <button
+          id="closeQrModalBtn"
+          type="button"
+          class="w-8 h-8 rounded-full hover:bg-latte flex items-center justify-center text-roast/70 hover:text-espresso cursor-pointer"
+        >
+          ✕
+        </button>
+      </div>
+
+      <div class="bg-cream border border-sand rounded-2xl p-6 mb-4">
+        <p class="font-serif font-bold tracking-wider text-espresso text-lg mb-1" dir="ltr">SEGRETO CAFÉ</p>
+        <p class="text-[10px] tracking-[0.2em] text-caramel uppercase mb-5" dir="ltr">PREMIUM QUALITY COFFEE</p>
+
+        <!-- Clean Stylized SVG QR Frame -->
+        <div class="mx-auto w-44 h-44 bg-white rounded-2xl border border-sand shadow-soft p-3 flex items-center justify-center">
+          <svg viewBox="0 0 120 120" class="w-full h-full text-espresso" fill="currentColor">
+            <!-- Top-left finder -->
+            <rect x="6" y="6" width="32" height="32" rx="5" fill="none" stroke="currentColor" stroke-width="6" />
+            <rect x="16" y="16" width="12" height="12" rx="2" />
+            <!-- Top-right finder -->
+            <rect x="82" y="6" width="32" height="32" rx="5" fill="none" stroke="currentColor" stroke-width="6" />
+            <rect x="92" y="16" width="12" height="12" rx="2" />
+            <!-- Bottom-left finder -->
+            <rect x="6" y="82" width="32" height="32" rx="5" fill="none" stroke="currentColor" stroke-width="6" />
+            <rect x="16" y="92" width="12" height="12" rx="2" />
+            <!-- Decorative QR matrix dots -->
+            <rect x="48" y="8" width="8" height="8" rx="1.5" />
+            <rect x="62" y="8" width="8" height="8" rx="1.5" />
+            <rect x="48" y="22" width="8" height="8" rx="1.5" />
+            <rect x="62" y="34" width="8" height="8" rx="1.5" />
+            <rect x="10" y="50" width="8" height="8" rx="1.5" />
+            <rect x="24" y="50" width="8" height="8" rx="1.5" />
+            <rect x="38" y="50" width="8" height="8" rx="1.5" />
+            <rect x="52" y="50" width="16" height="16" rx="3" fill="#A67B5B" />
+            <rect x="76" y="50" width="8" height="8" rx="1.5" />
+            <rect x="92" y="50" width="8" height="8" rx="1.5" />
+            <rect x="106" y="50" width="8" height="8" rx="1.5" />
+            <rect x="14" y="66" width="8" height="8" rx="1.5" />
+            <rect x="32" y="66" width="8" height="8" rx="1.5" />
+            <rect x="78" y="66" width="8" height="8" rx="1.5" />
+            <rect x="98" y="66" width="8" height="8" rx="1.5" />
+            <rect x="48" y="82" width="8" height="8" rx="1.5" />
+            <rect x="64" y="82" width="8" height="8" rx="1.5" />
+            <rect x="82" y="82" width="14" height="14" rx="2.5" />
+            <rect x="104" y="82" width="8" height="8" rx="1.5" />
+            <rect x="48" y="100" width="14" height="10" rx="2" />
+            <rect x="70" y="100" width="8" height="10" rx="1.5" />
+            <rect x="88" y="102" width="24" height="8" rx="2" />
+          </svg>
+        </div>
+
+        <p class="text-[11px] text-roast/70 mt-4 leading-relaxed">
+          Scan to open the digital menu on mobile<br />
+          <span class="text-caramel font-medium">(Table print QR preview)</span>
+        </p>
+      </div>
+
+      <button
+        id="copyLinkBtn"
+        type="button"
+        class="w-full py-2.5 rounded-xl bg-espresso text-white text-xs font-semibold hover:bg-roast transition-colors cursor-pointer"
+      >
+        Copy Menu Link
+      </button>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div
+    id="toast"
+    class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-full bg-espresso text-white text-xs font-semibold shadow-xl opacity-0 pointer-events-none transition-all duration-300"
+  ></div>
+
+  <!-- =========================
+       APP LOGIC (NO HARDCODED ITEMS)
+  ========================== -->
+  <script>
+    const STORAGE_KEY = 'segreto_cafe_menu_template_v2';
+
+    // 3 Drink categories only (no food section)
+    const CATEGORIES = [
+      { id: 'all', label: 'All' },
+      { id: 'cat1', label: 'Coffee' },
+      { id: 'cat2', label: 'Cold Drinks' },
+      { id: 'cat3', label: 'SEGRETO DRINKS' },
+    ];
+
+    const COFFEE_SUBCATEGORIES = [
+      { id: 'all', label: 'All Coffee' },
+      { id: 'espresso', label: 'Espresso' },
+      { id: 'turkish', label: 'Turkish Coffee' },
+    ];
+
+    const COLD_DRINKS_SUBCATEGORIES = [
+      { id: 'all', label: 'All Cold Drinks' },
+      { id: 'iced_coffee', label: 'Iced Coffee' },
+      { id: 'juices', label: 'Juices' },
+      { id: 'soda', label: 'Soda' },
+    ];
+
+    // Create empty structural placeholder slots
+    function createEmptySlots() {
+      return [
+        { id: 1, category: 'cat1', subCategory: 'espresso', name: '', description: '', price: '' },
+        { id: 2, category: 'cat1', subCategory: 'turkish', name: '', description: '', price: '' },
+        { id: 3, category: 'cat2', subCategory: 'iced_coffee', name: '', description: '', price: '' },
+        { id: 4, category: 'cat2', subCategory: 'juices', name: '', description: '', price: '' },
+        { id: 5, category: 'cat2', subCategory: 'soda', name: '', description: '', price: '' },
+        { id: 6, category: 'cat3', name: '', description: '', price: '' },
+      ];
+    }
+
+    // Load saved template state or fallback to empty slots
+    function loadSlots() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            const filtered = parsed.filter((item) => item.category !== 'cat4');
+            if (filtered.length > 0) return filtered;
+          }
+        }
+      } catch (err) {
+        console.warn('Unable to read saved template:', err);
+      }
+      return createEmptySlots();
+    }
+
+    function saveSlots() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(slots));
+      } catch (err) {
+        console.warn('Unable to save template:', err);
+      }
+    }
+
+    // App State
+    let slots = loadSlots();
+    let activeCategory = 'all';
+    let activeCoffeeSub = 'all';
+    let activeColdSub = 'all';
+    let isEditMode = true;
+
+    // DOM Elements
+    const categoryTabsEl = document.getElementById('categoryTabs');
+    const coffeeSubTabsEl = document.getElementById('coffeeSubTabs');
+    const menuGridEl = document.getElementById('menuGrid');
+    const sectionTitleEl = document.getElementById('sectionTitle');
+    const slotsCountBadgeEl = document.getElementById('slotsCountBadge');
+    const editModeBtn = document.getElementById('editModeBtn');
+    const editModeLabel = document.getElementById('editModeLabel');
+    const editDot = document.getElementById('editDot');
+    const resetTemplateBtn = document.getElementById('resetTemplateBtn');
+    const addSlotBtn = document.getElementById('addSlotBtn');
+
+    // Edit Modal Elements
+    const editModal = document.getElementById('editModal');
+    const editForm = document.getElementById('editForm');
+    const editSlotId = document.getElementById('editSlotId');
+    const editName = document.getElementById('editName');
+    const editDescription = document.getElementById('editDescription');
+    const editPrice = document.getElementById('editPrice');
+    const editCategory = document.getElementById('editCategory');
+    const closeEditModalBtn = document.getElementById('closeEditModalBtn');
+    const cancelEditBtn = document.getElementById('cancelEditBtn');
+    const clearSlotBtn = document.getElementById('clearSlotBtn');
+
+    // QR Modal Elements
+    const qrModal = document.getElementById('qrModal');
+    const openQrBtn = document.getElementById('openQrBtn');
+    const footerQrBtn = document.getElementById('footerQrBtn');
+    const closeQrModalBtn = document.getElementById('closeQrModalBtn');
+    const copyLinkBtn = document.getElementById('copyLinkBtn');
+    const toastEl = document.getElementById('toast');
+
+    let toastTimer = null;
+    function showToast(message) {
+      toastEl.textContent = message;
+      toastEl.classList.remove('opacity-0', 'pointer-events-none');
+      toastEl.classList.add('opacity-100');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toastEl.classList.remove('opacity-100');
+        toastEl.classList.add('opacity-0', 'pointer-events-none');
+      }, 2200);
+    }
+
+    function populateCategorySelect() {
+      editCategory.innerHTML = CATEGORIES.filter((c) => c.id !== 'all')
+        .map((c) => `<option value="${c.id}">${c.label}</option>`)
+        .join('');
+    }
+
+    function renderCategoryTabs() {
+      categoryTabsEl.innerHTML = CATEGORIES.map((cat) => {
+        const active = cat.id === activeCategory;
+        return `
+          <button
+            type="button"
+            data-cat="${cat.id}"
+            class="shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-serif font-medium tracking-wide transition-all duration-200 cursor-pointer border ${
+              active
+                ? 'bg-espresso text-white border-espresso shadow-sm'
+                : 'bg-white text-roast border-sand hover:bg-latte'
+            }"
+          >
+            ${cat.label}
+          </button>
+        `;
+      }).join('');
+
+      categoryTabsEl.querySelectorAll('button').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeCategory = btn.dataset.cat;
+          if (activeCategory !== 'cat1') {
+            activeCoffeeSub = 'all';
+          }
+          if (activeCategory !== 'cat2') {
+            activeColdSub = 'all';
+          }
+          renderCategoryTabs();
+          renderCoffeeSubTabs();
+          renderGrid();
+        });
+      });
+    }
+
+    function renderCoffeeSubTabs() {
+      let subList = null;
+      let activeSub = 'all';
+
+      if (activeCategory === 'cat1') {
+        subList = COFFEE_SUBCATEGORIES;
+        activeSub = activeCoffeeSub;
+      } else if (activeCategory === 'cat2') {
+        subList = COLD_DRINKS_SUBCATEGORIES;
+        activeSub = activeColdSub;
+      }
+
+      if (!subList) {
+        coffeeSubTabsEl.classList.add('hidden');
+        coffeeSubTabsEl.innerHTML = '';
+        return;
+      }
+
+      coffeeSubTabsEl.classList.remove('hidden');
+      coffeeSubTabsEl.innerHTML = subList.map((sub) => {
+        const active = sub.id === activeSub;
+        return `
+          <button
+            type="button"
+            data-sub="${sub.id}"
+            class="shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all duration-200 cursor-pointer border ${
+              active
+                ? 'bg-caramel text-white border-caramel shadow-sm'
+                : 'bg-cream text-espresso border-sand hover:bg-latte'
+            }"
+          >
+            ${sub.label}
+          </button>
+        `;
+      }).join('');
+
+      coffeeSubTabsEl.querySelectorAll('button').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          if (activeCategory === 'cat1') {
+            activeCoffeeSub = btn.dataset.sub;
+          } else if (activeCategory === 'cat2') {
+            activeColdSub = btn.dataset.sub;
+          }
+          renderCoffeeSubTabs();
+          renderGrid();
+        });
+      });
+    }
+
+    function getCategoryLabel(catId) {
+      const found = CATEGORIES.find((c) => c.id === catId);
+      return found ? found.label : 'Category';
+    }
+
+    function getSubCategoryLabel(catId, subId) {
+      const list = catId === 'cat1' ? COFFEE_SUBCATEGORIES : catId === 'cat2' ? COLD_DRINKS_SUBCATEGORIES : [];
+      const found = list.find((s) => s.id === subId);
+      return found && found.id !== 'all' ? found.label : '';
+    }
+
+    function renderGrid() {
+      const currentCat = CATEGORIES.find((c) => c.id === activeCategory);
+      sectionTitleEl.textContent = currentCat && currentCat.id !== 'all' ? currentCat.label : 'All Categories';
+      sectionTitleEl.classList.add('font-display', 'tracking-wide');
+      sectionTitleEl.classList.remove('italic', 'tracking-widest');
+
+      let visibleSlots =
+        activeCategory === 'all' ? slots : slots.filter((s) => s.category === activeCategory);
+
+      if (activeCategory === 'cat1' && activeCoffeeSub !== 'all') {
+        visibleSlots = visibleSlots.filter((s) => s.subCategory === activeCoffeeSub);
+      } else if (activeCategory === 'cat2' && activeColdSub !== 'all') {
+        visibleSlots = visibleSlots.filter((s) => s.subCategory === activeColdSub);
+      }
+
+      slotsCountBadgeEl.textContent = `${visibleSlots.length} slots ready`;
+
+      menuGridEl.innerHTML = visibleSlots
+        .map((slot, idx) => {
+          const hasData = Boolean(slot.name || slot.description || slot.price);
+          const displayTitle = slot.name || 'Item Name';
+          const displayDesc = slot.description || 'Short tasting description...';
+          const displayPrice = slot.price ? `${slot.price} EGP` : '00 EGP';
+          const subLabel = getSubCategoryLabel(slot.category, slot.subCategory);
+          const badgeLabel = subLabel ? `${getCategoryLabel(slot.category)} • ${subLabel}` : getCategoryLabel(slot.category);
+
+          return `
+            <article
+              data-slot-id="${slot.id}"
+              style="animation-delay: ${Math.min(idx * 45, 320)}ms"
+              class="animate-fade-up group bg-white rounded-3xl border ${
+                hasData ? 'border-sand shadow-card' : 'border-dashed border-sand/90'
+              } hover:border-caramel/70 hover:shadow-soft transition-all duration-300 overflow-hidden flex flex-col ${
+                isEditMode ? 'cursor-pointer' : ''
+              }"
+            >
+              <!-- Image Placeholder Area -->
+              <div class="relative aspect-[4/3] w-full bg-latte/75 slot-placeholder border-b border-sand/60 flex flex-col items-center justify-center p-4 text-center overflow-hidden">
+                <div class="w-12 h-12 rounded-2xl bg-white/90 border border-sand flex items-center justify-center text-caramel group-hover:scale-105 group-hover:bg-espresso group-hover:text-white transition-all duration-300 shadow-xs">
+                  <!-- Minimal Coffee Cup Icon -->
+                  <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M17 8h1a4 4 0 1 1 0 8h-1" />
+                    <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z" />
+                    <line x1="6" y1="2" x2="6" y2="4" />
+                    <line x1="10" y1="2" x2="10" y2="4" />
+                    <line x1="14" y1="2" x2="14" y2="4" />
+                  </svg>
+                </div>
+                <span class="text-[11px] font-medium text-roast/55 mt-2.5">
+                  Item Photo
+                </span>
+
+                <!-- Top-right Category Pill -->
+                <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-white/90 backdrop-blur-sm border border-sand/70 text-[10px] font-serif font-medium tracking-wide text-roast/75">
+                  ${badgeLabel}
+                </span>
+              </div>
+
+              <!-- Card Content -->
+              <div class="p-4 sm:p-5 flex-1 flex flex-col justify-between gap-4">
+                <div>
+                  <div class="flex items-start justify-between gap-2 mb-1.5">
+                    <h3 class="text-xl font-display font-bold ${
+                      slot.name ? 'text-espresso' : 'text-espresso/75'
+                    } leading-snug">
+                      ${displayTitle}
+                    </h3>
+                    <span class="shrink-0 px-2.5 py-1 rounded-full bg-latte text-espresso text-xs font-bold border border-sand/70">
+                      ${displayPrice}
+                    </span>
+                  </div>
+                  <p class="text-xs leading-relaxed ${
+                    slot.description ? 'text-roast' : 'text-roast/75'
+                  } line-clamp-2">
+                    ${displayDesc}
+                  </p>
+                </div>
+
+                <!-- Card Footer Action -->
+                <div class="pt-3 border-t border-sand/50 flex items-center justify-between">
+                  <span class="text-[11px] font-medium text-roast/75">
+                    ${hasData ? 'Ready' : 'Empty Slot'}
+                  </span>
+                  <span class="inline-flex items-center gap-1 text-xs font-semibold ${
+                    isEditMode
+                      ? 'text-espresso group-hover:text-roast'
+                      : 'text-roast/60'
+                  } transition-colors">
+                    <span>${hasData ? 'Edit Item' : '+ Add Item'}</span>
+                  </span>
+                </div>
+              </div>
+            </article>
+          `;
+        })
+        .join('');
+
+      // Attach click handlers for editing
+      menuGridEl.querySelectorAll('article[data-slot-id]').forEach((card) => {
+        card.addEventListener('click', () => {
+          if (!isEditMode) return;
+          const id = Number(card.dataset.slotId);
+          openEditModal(id);
+        });
+      });
+    }
+
+    function openEditModal(id) {
+      const slot = slots.find((s) => s.id === id);
+      if (!slot) return;
+      editSlotId.value = slot.id;
+      editName.value = slot.name || '';
+      editDescription.value = slot.description || '';
+      editPrice.value = slot.price || '';
+      editCategory.value = slot.category || 'cat1';
+      editModal.classList.remove('hidden');
+      editModal.classList.add('flex');
+    }
+
+    function closeEditModal() {
+      editModal.classList.add('hidden');
+      editModal.classList.remove('flex');
+    }
+
+    editForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const id = Number(editSlotId.value);
+      const idx = slots.findIndex((s) => s.id === id);
+      if (idx === -1) return;
+
+      slots[idx] = {
+        ...slots[idx],
+        name: editName.value.trim(),
+        description: editDescription.value.trim(),
+        price: editPrice.value.trim(),
+        category: editCategory.value,
+      };
+
+      saveSlots();
+      renderGrid();
+      closeEditModal();
+      showToast('Item updated');
+    });
+
+    clearSlotBtn.addEventListener('click', () => {
+      const id = Number(editSlotId.value);
+      const idx = slots.findIndex((s) => s.id === id);
+      if (idx === -1) return;
+
+      slots[idx] = { ...slots[idx], name: '', description: '', price: '' };
+      saveSlots();
+      renderGrid();
+      closeEditModal();
+      showToast('Card cleared');
+    });
+
+    closeEditModalBtn.addEventListener('click', closeEditModal);
+    cancelEditBtn.addEventListener('click', closeEditModal);
+    editModal.addEventListener('click', (e) => {
+      if (e.target === editModal) closeEditModal();
+    });
+
+    // Toggle Edit Mode
+    editModeBtn.addEventListener('click', () => {
+      isEditMode = !isEditMode;
+      editModeLabel.textContent = isEditMode ? 'Edit Mode' : 'View Only';
+      editDot.className = isEditMode
+        ? 'w-2 h-2 rounded-full bg-caramel'
+        : 'w-2 h-2 rounded-full bg-emerald-600';
+      renderGrid();
+      showToast(isEditMode ? 'Edit mode enabled' : 'Guest preview mode');
+    });
+
+    // Add Empty Placeholder Slot
+    addSlotBtn.addEventListener('click', () => {
+      const nextId = slots.length ? Math.max(...slots.map((s) => s.id)) + 1 : 1;
+      const targetCat = activeCategory === 'all' ? 'cat1' : activeCategory;
+      const newSlot = { id: nextId, category: targetCat, name: '', description: '', price: '' };
+      if (targetCat === 'cat1') {
+        newSlot.subCategory = activeCoffeeSub !== 'all' ? activeCoffeeSub : 'espresso';
+      } else if (targetCat === 'cat2') {
+        newSlot.subCategory = activeColdSub !== 'all' ? activeColdSub : 'iced_coffee';
+      }
+      slots.push(newSlot);
+      saveSlots();
+      renderGrid();
+      showToast('New empty slot added');
+    });
+
+    // Reset Template to Empty
+    resetTemplateBtn.addEventListener('click', () => {
+      slots = createEmptySlots();
+      saveSlots();
+      renderGrid();
+      showToast('Template reset to empty slots');
+    });
+
+    // QR Modal Handlers
+    function openQrModal() {
+      qrModal.classList.remove('hidden');
+      qrModal.classList.add('flex');
+    }
+    function closeQrModal() {
+      qrModal.classList.add('hidden');
+      qrModal.classList.remove('flex');
+    }
+    openQrBtn.addEventListener('click', openQrModal);
+    footerQrBtn.addEventListener('click', openQrModal);
+    closeQrModalBtn.addEventListener('click', closeQrModal);
+    qrModal.addEventListener('click', (e) => {
+      if (e.target === qrModal) closeQrModal();
+    });
+
+    // Copy Link (iFrame-safe fallback)
+    copyLinkBtn.addEventListener('click', () => {
+      const tempInput = document.createElement('input');
+      tempInput.value = window.location.href;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        showToast('Menu link copied');
+      } catch (err) {
+        showToast('Link ready to copy from address bar');
+      }
+      document.body.removeChild(tempInput);
+    });
+
+    // Splash Screen (2 seconds)
+    const splashScreen = document.getElementById('splashScreen');
+    function hideSplashScreen() {
+      if (!splashScreen || splashScreen.classList.contains('splash-hide')) return;
+      splashScreen.classList.add('splash-hide');
+    }
+    if (splashScreen) {
+      splashScreen.addEventListener('click', hideSplashScreen);
+      setTimeout(hideSplashScreen, 2000);
+    }
+
+    // Initialize
+    populateCategorySelect();
+    renderCategoryTabs();
+    renderCoffeeSubTabs();
+    renderGrid();
+  </script>
+</body>
+</html>
